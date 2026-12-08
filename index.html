@@ -9,7 +9,7 @@
 
 <style>
 :root {
-    --bg: #090d0b;
+    --bg: #080c09;
     --panel: #111914;
     --green: #35e58b;
     --muted: #9aa69f;
@@ -20,6 +20,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -27,7 +28,71 @@ body {
     color: var(--white);
     font-family: Arial, sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
+
+/* BACKGROUND EFFECTS */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    top: -250px;
+    right: -200px;
+    background: #1ad978;
+    opacity: 0.07;
+    filter: blur(130px);
+    border-radius: 50%;
+    animation: glowMove 9s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes glowMove {
+    from { transform: translate(-50px, 0); }
+    to { transform: translate(50px, 100px); }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* HEADER */
 
 header {
     padding: 22px 8%;
@@ -35,6 +100,11 @@ header {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #1d2922;
+    background: rgba(8, 12, 9, 0.85);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 5;
 }
 
 .logo {
@@ -52,14 +122,17 @@ nav a {
     text-decoration: none;
     margin-left: 25px;
     font-size: 14px;
+    transition: color 0.2s;
 }
 
 nav a:hover {
     color: var(--green);
 }
 
+/* HERO */
+
 .hero {
-    padding: 100px 8% 85px;
+    padding: 115px 8% 100px;
     background: radial-gradient(ellipse at 75% 30%, #123a26 0%, transparent 55%);
 }
 
@@ -71,11 +144,16 @@ nav a:hover {
     text-transform: uppercase;
 }
 
+.hero .tag {
+    animation: fadeUp 0.7s ease both;
+}
+
 .hero h1 {
     font-size: clamp(42px, 7vw, 76px);
     line-height: 1.05;
     margin: 20px 0;
     max-width: 750px;
+    animation: fadeUp 0.8s 0.1s ease both;
 }
 
 .hero h1 span {
@@ -86,6 +164,7 @@ nav a:hover {
     color: var(--muted);
     max-width: 500px;
     margin-bottom: 30px;
+    animation: fadeUp 0.8s 0.2s ease both;
 }
 
 .button {
@@ -98,11 +177,20 @@ nav a:hover {
     font-weight: bold;
     border: none;
     cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
 .button:hover {
     background: #70f5ae;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #35e58b33;
 }
+
+.button:active {
+    transform: scale(0.97);
+}
+
+/* SECTIONS */
 
 section {
     padding: 75px 8%;
@@ -121,6 +209,21 @@ section {
     margin-top: 5px;
 }
 
+/* SCROLL ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PC CARDS */
+
 .pc-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -128,17 +231,18 @@ section {
 }
 
 .pc-card {
-    background: var(--panel);
+    background: linear-gradient(145deg, #131e17, #0d130f);
     border: 1px solid #25352b;
     border-radius: 12px;
     padding: 25px;
     cursor: pointer;
-    transition: 0.2s;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
 .pc-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
     border-color: var(--green);
+    box-shadow: 0 12px 35px #35e58b15;
 }
 
 .pc-image {
@@ -150,6 +254,12 @@ section {
     align-items: center;
     font-size: 55px;
     margin-bottom: 20px;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.pc-card:hover .pc-image {
+    background: linear-gradient(145deg, #1c422c, #102016);
+    transform: scale(1.02);
 }
 
 .status {
@@ -189,6 +299,8 @@ section {
     font-size: 13px;
 }
 
+/* INFO BOXES */
+
 .info-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -200,6 +312,12 @@ section {
     padding: 25px;
     border-radius: 10px;
     border: 1px solid #25352b;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.info-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--green);
 }
 
 .info-box h3 {
@@ -212,6 +330,8 @@ section {
     font-size: 14px;
 }
 
+/* FOOTER */
+
 footer {
     padding: 30px 8%;
     border-top: 1px solid #25352b;
@@ -220,7 +340,7 @@ footer {
     text-align: center;
 }
 
-/* PC DETAILS POPUP */
+/* MODAL */
 
 .modal {
     display: none;
@@ -232,10 +352,12 @@ footer {
     overflow-y: auto;
     align-items: center;
     justify-content: center;
+    backdrop-filter: blur(7px);
 }
 
 .modal.active {
     display: flex;
+    animation: fadeIn 0.25s ease;
 }
 
 .modal-content {
@@ -247,6 +369,7 @@ footer {
     max-width: 600px;
     position: relative;
     margin: auto;
+    animation: modalIn 0.3s ease;
 }
 
 .close {
@@ -258,6 +381,10 @@ footer {
     cursor: pointer;
     background: none;
     border: none;
+}
+
+.close:hover {
+    color: white;
 }
 
 .modal-content h2 {
@@ -306,6 +433,35 @@ footer {
     text-align: center;
 }
 
+/* ENQUIRY MESSAGE */
+
+.toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #14271b;
+    border: 1px solid var(--green);
+    color: white;
+    padding: 16px 22px;
+    border-radius: 9px;
+    width: max-content;
+    max-width: calc(100% - 30px);
+    text-align: center;
+    box-shadow: 0 8px 30px #0008;
+    z-index: 20;
+    display: none;
+}
+
+.toast.show {
+    display: block;
+    animation: toastIn 0.3s ease;
+}
+
+.toast strong {
+    color: var(--green);
+}
+
 @media(max-width: 600px) {
     header {
         flex-direction: column;
@@ -317,11 +473,19 @@ footer {
     }
 
     .hero {
-        padding-top: 70px;
+        padding-top: 75px;
     }
 
     .specs {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
 </style>
@@ -346,7 +510,7 @@ footer {
 </div>
 
 <section id="pcs">
-    <div class="section-heading">
+    <div class="section-heading reveal">
         <div class="tag">Our collection</div>
         <h2>PC Builds</h2>
         <p>Click a PC to see its full specifications and details.</p>
@@ -356,25 +520,25 @@ footer {
 </section>
 
 <section id="how">
-    <div class="section-heading">
+    <div class="section-heading reveal">
         <div class="tag">Simple process</div>
         <h2>How it works</h2>
     </div>
 
     <div class="info-grid">
-        <div class="info-box">
+        <div class="info-box reveal">
             <h3>01. Browse</h3>
             <p>Explore our available and upcoming PC builds.</p>
         </div>
-        <div class="info-box">
+        <div class="info-box reveal">
             <h3>02. Enquire</h3>
-            <p>Message us on WhatsApp about a PC you're interested in.</p>
+            <p>Message us about a PC you're interested in.</p>
         </div>
-        <div class="info-box">
+        <div class="info-box reveal">
             <h3>03. Collect</h3>
             <p>Arrange a local collection time and inspect the PC.</p>
         </div>
-        <div class="info-box">
+        <div class="info-box reveal">
             <h3>04. Pay</h3>
             <p>Payment is arranged in person at collection.</p>
         </div>
@@ -382,12 +546,12 @@ footer {
 </section>
 
 <section id="contact">
-    <div class="section-heading">
+    <div class="section-heading reveal">
         <div class="tag">Get in touch</div>
         <h2>Interested?</h2>
-        <p>Have a question about an upcoming build? Send us a message.</p>
+        <p>Have a question? Get in touch with GIBBPCs.</p>
     </div>
-    <a class="button" id="generalWhatsApp" href="#">Message on WhatsApp</a>
+    <button class="button" onclick="showEnquiryMessage()">Enquire now</button>
 </section>
 
 <footer>
@@ -399,6 +563,7 @@ footer {
 <div class="modal" id="pcModal">
     <div class="modal-content">
         <button class="close" onclick="closeModal()" aria-label="Close">&times;</button>
+
         <div class="tag" id="modalStatus"></div>
         <h2 id="modalName"></h2>
         <p class="modal-description" id="modalDescription"></p>
@@ -407,18 +572,22 @@ footer {
         <div class="specs" id="modalSpecs"></div>
 
         <div class="modal-price" id="modalPrice"></div>
-        <a class="button" id="modalWhatsApp" href="#" target="_blank" rel="noopener">Enquire about this PC</a>
+
+        <button class="button" onclick="showEnquiryMessage()">Enquire about this PC</button>
     </div>
+</div>
+
+<!-- ENQUIRY NOTIFICATION -->
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <strong>GIBBPCs</strong><br>
+    We currently don't have any built PCs! Check back soon.
 </div>
 
 <script>
 
-// CHANGE THIS TO YOUR WHATSAPP NUMBER
-// UK format: 44 followed by your number without the first 0
-const WHATSAPP_NUMBER = "447XXXXXXXXX";
-
 // PC LISTINGS
-// Edit these details when you have real PCs ready.
+// Update these details when you have real PCs ready.
 
 const pcs = [
     {
@@ -469,7 +638,7 @@ function renderPCs() {
 
     pcs.forEach((pc, index) => {
         const card = document.createElement("div");
-        card.className = "pc-card";
+        card.className = "pc-card reveal";
         card.tabIndex = 0;
         card.setAttribute("role", "button");
         card.setAttribute("aria-label", "View " + pc.name);
@@ -480,12 +649,13 @@ function renderPCs() {
             <h3>${pc.name}</h3>
             <p>${pc.description}</p>
             <div class="card-bottom">
-                <span class="price">${pc.price === "TBC" ? "Price TBC" : pc.price}</span>
+                <span class="price">Price TBC</span>
                 <span class="view">View details →</span>
             </div>
         `;
 
         card.addEventListener("click", () => openModal(index));
+
         card.addEventListener("keydown", event => {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
@@ -495,6 +665,8 @@ function renderPCs() {
 
         pcGrid.appendChild(card);
     });
+
+    setupReveal();
 }
 
 function openModal(index) {
@@ -523,13 +695,6 @@ function openModal(index) {
         </div>
     `).join("");
 
-    const message = encodeURIComponent(
-        "Hi GIBBPCs! I'm interested in " + pc.name + ". Can I get more information?"
-    );
-
-    document.getElementById("modalWhatsApp").href =
-        "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
-
     document.getElementById("pcModal").classList.add("active");
     document.body.style.overflow = "hidden";
 }
@@ -537,6 +702,18 @@ function openModal(index) {
 function closeModal() {
     document.getElementById("pcModal").classList.remove("active");
     document.body.style.overflow = "";
+}
+
+function showEnquiryMessage() {
+    const toast = document.getElementById("toast");
+
+    toast.classList.remove("show");
+    void toast.offsetWidth;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3500);
 }
 
 document.getElementById("pcModal").addEventListener("click", event => {
@@ -547,11 +724,27 @@ document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeModal();
 });
 
-document.getElementById("generalWhatsApp").href =
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent("Hi GIBBPCs! I have a question.");
+// SCROLL REVEAL
+
+function setupReveal() {
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal:not(.visible)").forEach(element => {
+        observer.observe(element);
+    });
+}
 
 renderPCs();
+setupReveal();
 
 </script>
 </body>
